@@ -5,11 +5,21 @@ namespace App\Http\Controllers;
 use App\Models\Cliente;
 use Illuminate\Http\Request;
 
+
 class ClienteController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
+
+    public function __construct()
+    {
+        $this->middleware('permission:clientes.ver')->only(['index']);
+        $this->middleware('permission:clientes.crear')->only(['create', 'store']);
+        $this->middleware('permission:clientes.editar')->only(['edit', 'update']);
+        $this->middleware('permission:clientes.eliminar')->only(['destroy']);
+    }
+
     public function index()
     {
         //
