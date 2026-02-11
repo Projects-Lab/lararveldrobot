@@ -42,10 +42,25 @@ class RolesAndPermissionsSeeder extends Seeder
             'cobros.editar',
             'cobros.eliminar',
             'cobros.registrar_pago',
+
+            'admin.usuarios.ver',
+            'admin.usuarios.asignar_rol',
+        ];
+
+        $roles = [
+            'admin',
+            'ventas',
+            'cartera',
+            'bodega',
+            'gerencia',
         ];
 
         foreach ($permissions as $permission) {
             Permission::firstOrCreate(['name' => $permission]);
+        }
+
+        foreach ($roles as $roleName) {
+            Role::firstOrCreate(['name' => $roleName]);
         }
 
         $adminRole = Role::firstOrCreate(['name' => 'admin']);
