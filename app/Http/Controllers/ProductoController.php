@@ -1,0 +1,111 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Producto;
+use Illuminate\Http\Request;
+
+class ProductoController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function __construct()
+    {
+        $this->middleware('permission:productos.ver')->only(['index']);
+        $this->middleware('permission:productos.crear')->only(['create', 'store']);
+        $this->middleware('permission:productos.editar')->only(['edit', 'update']);
+        $this->middleware('permission:productos.eliminar')->only(['destroy']);
+    }
+
+    public function index()
+    {
+        //
+        $productos = Producto::orderBy('id', 'desc')->paginate(10);
+
+        return view('productos.index', compact('productos'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
+        return view('productos.create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        //
+        $data = $request->validate([
+            'codigo' => ['required', 'string', 'max:50', 'unique:productos,codigo'],
+            'nombre' => ['required', 'string', 'max:255'],
+            'descripcion' => ['nullable', 'string'],
+            'precio' => ['required', 'numeric', 'min:0'],
+            'costo' => ['nullable', 'numeric', 'min:0'],
+            'unidad' => ['nullable', 'string', 'max:20'],
+            'estado' => ['nullable', 'boolean'],
+        ]);
+
+        $data['estado'] = $request->boolean('estado');
+
+        Producto::create($data);
+
+        return redirect()->route('productos.index');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(Producto $producto)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Producto $producto)
+    {
+        //
+        return view('productos.edit', compact('producto'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, Producto $producto)
+    {
+        //
+        $data = $request->validate([
+            'codigo' => ['required', 'string', 'max:50', 'unique:productos,codigo,' . $producto->id],
+            'nombre' => ['required', 'string', 'max:255'],
+            'descripcion' => ['nullable', 'string'],
+            'precio' => ['required', 'numeric', 'min:0'],
+            'costo' => ['nullable', 'numeric', 'min:0'],
+            'unidad' => ['nullable', 'string', 'max:20'],
+            'estado' => ['nullable', 'boolean'],
+        ]);
+
+        $data['estado'] = $request->boolean('estado');
+
+        $producto->update($data);
+
+        return redirect()->route('productos.index');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Producto $producto)
+    {
+        //
+        $producto->delete();
+
+        return redirect()->route('productos.index');
+    }
+}

@@ -26,7 +26,10 @@
         @endcan
 
         @can('productos.ver')
-        <span class="block px-3 py-2 text-gray-400">Productos (próximamente)</span>
+        <a href="{{ route('productos.index') }}"
+            class="block px-3 py-2 rounded {{ request()->routeIs('productos.*') ? 'bg-gray-100 font-semibold' : 'hover:bg-gray-50' }}">
+            Productos
+        </a>
         @endcan
 
         @can('cotizaciones.ver')

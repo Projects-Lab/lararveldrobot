@@ -1,7 +1,10 @@
 <?php
 
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\ClienteController;
+
+
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -30,9 +33,24 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::resource('clientes', ClienteController::class);
+
+    Route::resource('productos', ProductoController::class);
 });
 
-Route::middleware(['auth', 'role:admin'])
+// Route::middleware(['auth', 'role:admin'])
+//     ->prefix('admin')
+//     ->name('admin.')
+//     ->group(function () {
+//         Route::get('/users', [UserController::class, 'index'])
+//             ->middleware('permission:admin.usuarios.ver')
+//             ->name('users.index');
+
+//         Route::patch('/users/{user}/role', [UserController::class, 'updateRole'])
+//             ->middleware('permission:admin.usuarios.asignar_rol')
+//             ->name('users.role');
+//     });
+
+Route::middleware(['auth'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {

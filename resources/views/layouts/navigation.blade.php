@@ -82,9 +82,9 @@
             @endcan
 
             @can('productos.ver')
-            <span class="block px-4 py-2 text-sm text-gray-400 cursor-not-allowed">
-                Productos (próximamente)
-            </span>
+            <x-responsive-nav-link :href="route('productos.index')" :active="request()->routeIs('productos.*')">
+                {{ __('Productos') }}
+            </x-responsive-nav-link>
             @endcan
         </div>
 
