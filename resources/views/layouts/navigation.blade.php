@@ -86,6 +86,11 @@
                 {{ __('Productos') }}
             </x-responsive-nav-link>
             @endcan
+            @can('cotizaciones.ver')
+            <x-responsive-nav-link :href="route('cotizaciones.index')" :active="request()->routeIs('cotizaciones.*')">
+                {{ __('Cotizaciones') }}
+            </x-responsive-nav-link>
+            @endcan
         </div>
 
 

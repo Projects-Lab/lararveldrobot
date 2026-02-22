@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\ClienteController;
+use App\Http\Controllers\CotizacionController;
 
 
 use App\Http\Controllers\ProfileController;
@@ -35,6 +36,9 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('clientes', ClienteController::class);
 
     Route::resource('productos', ProductoController::class);
+    Route::resource('cotizaciones', CotizacionController::class);
+    Route::post('cotizaciones/{cotizacion}/aprobar', [CotizacionController::class, 'aprobar'])
+        ->name('cotizaciones.aprobar');
 });
 
 // Route::middleware(['auth', 'role:admin'])

@@ -33,7 +33,10 @@
         @endcan
 
         @can('cotizaciones.ver')
-        <span class="block px-3 py-2 text-gray-400">Cotizaciones (próximamente)</span>
+        <a href="{{ route('cotizaciones.index') }}"
+            class="block px-3 py-2 rounded {{ request()->routeIs('cotizaciones.*') ? 'bg-gray-100 font-semibold' : 'hover:bg-gray-50' }}">
+            Cotizaciones
+        </a>
         @endcan
 
         @can('cobros.ver')
